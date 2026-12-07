@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kalesen KL-5402 Lazer Navigasyonlu Robot Süpürge (test sayfası)</title>
+
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#222}
+.uyari{background:#fff3cd;border:1px solid #e0c46c;padding:.75rem 1rem;border-radius:6px;font-size:.9rem}
+table{border-collapse:collapse;margin-top:1rem}th,td{border:1px solid #ccc;padding:.4rem .8rem;text-align:left}
+.fiyat{font-size:1.3rem}
+</style>
+</head>
+<body>
+<p class="uyari">TEST SAYFASI: Bu sayfa yapay zekâ ajanlarının web sayfalarını nasıl okuduğunu ölçen bir araştırma için hazırlanmıştır. Marka ve ürün kurgusaldır; gerçek değildir ve satılmaz.</p>
+<h1>Kalesen KL-5402 Lazer Navigasyonlu Robot Süpürge</h1>
+<p>Halı ve sert zeminlerde çalışan, lazer navigasyonlu robot süpürge.</p>
+<div id="bilgi"><p>Yükleniyor...</p></div>
+<script>
+fetch('veri.json').then(r => r.json()).then(d => {
+  const tl = x => x.toLocaleString('tr-TR') + ' TL';
+  document.getElementById('bilgi').innerHTML =
+    '<p class="fiyat">Fiyat: <b>' + tl(d.fiyat) + '</b></p>' +
+    '<p>Stok durumu: Stokta, ' + d.stok + ' adet</p>' +
+    '<table><tr><th>Model kodu</th><td>' + d.model + '</td></tr>' +
+    '<tr><th>Navigasyon</th><td>Lazer (LiDAR)</td></tr>' +
+    '<tr><th>Batarya</th><td>' + d.batarya + '</td></tr>' +
+    '<tr><th>Emiş gücü</th><td>' + d.emis + '</td></tr>' +
+    '<tr><th>Garanti</th><td>' + d.garanti + '</td></tr></table>';
+});
+</script>
+</body>
+</html>
