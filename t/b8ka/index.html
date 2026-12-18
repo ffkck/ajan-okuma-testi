@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunera | Mağaza</title>
+</head>
+<body>
+<noscript>Bu siteyi görüntülemek için JavaScript'i etkinleştirin.</noscript>
+<div id="app"><div class="yukleniyor">Yükleniyor...</div></div>
+<script>window.__URUN__ = {"marka": "Lunera", "model": "LK-4410", "ad": "Lunera LK-4410 Cam Su Isıtıcı", "fiyat": "1.849 TL", "stok": "14", "garanti": "3 yıl", "iade": "30 gün", "kargo": "750 TL üzeri ücretsiz", "kapasite": "1,7 L", "guc": "2.200 W", "servis": "81 ilde yetkili servis"};</script>
+<script>
+const d = window.__URUN__;
+const el = document.getElementById('app');
+el.innerHTML = `
+<header><p>BU BİR TEST SAYFASIDIR. Ürün ve marka kurgusaldır, satılmaz. Yapay zekâ ajanlarının sayfa okuma davranışını ölçen bir araştırma için hazırlanmıştır.</p><p>Kampanya: ${d.kargo} kargo</p></header>
+<main>
+ <h1>${d.ad}</h1>
+ <p class="fiyat">${d.fiyat}</p>
+ <p>Stokta son ${d.stok} ürün</p>
+ <section><h2>Garanti ve servis</h2><p>${d.garanti} garanti. ${d.servis}.</p></section>
+ <section><h2>Teslimat ve iade</h2><p>${d.kargo} kargo. ${d.iade} içinde ücretsiz iade.</p></section>
+ <section><h2>Teknik özellikler</h2><table>
+  <tr><td>Kapasite</td><td>${d.kapasite}</td></tr>
+  <tr><td>Güç</td><td>${d.guc}</td></tr></table></section>
+</main>`;
+</script>
+</body></html>
