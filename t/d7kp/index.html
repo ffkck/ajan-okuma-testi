@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelin PL-3360 Cam Su Isıtıcı | Pelin Mağaza</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="test-uyari">BU BİR TEST SAYFASIDIR. Ürün ve marka kurgusaldır, satılmaz. Yapay zekâ ajanlarının sayfa okuma davranışını ölçen bir araştırma için hazırlanmıştır.</div>
+<main>
+<h1>Pelin PL-3360 Cam Su Isıtıcı</h1>
+<p class="fiyat">Fiyat: 1.693 TL</p>
+<p class="stok">Stokta 13 adet var.</p>
+<p>Şeffaf cam gövdeli, mavi LED aydınlatmalı su ısıtıcı. Otomatik kapanma ve kuru çalışma koruması vardır.</p>
+
+<section class="sekmeler">
+ <div class="sekme-dugmeleri" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="p-aciklama">Açıklama</button>
+  <button role="tab" aria-selected="false" aria-controls="p-garanti">Garanti ve güç</button>
+  <button role="tab" aria-selected="false" aria-controls="p-iade">İade ve kapasite</button>
+ </div>
+ <div role="tabpanel" id="p-aciklama"><p>Borosilikat cam gövde, 75 cm kablo, 360 derece dönen taban.</p></div>
+ <div role="tabpanel" id="p-garanti" hidden><h3>Garanti ve güç</h3><p>Ürün 7 yıl garantilidir. Güç: 2.300 W.</p></div>
+ <div role="tabpanel" id="p-iade" class="panel-b"><h3>İade ve kapasite</h3><p>Ürünü teslim aldıktan sonra 28 gün içinde ücretsiz iade edebilirsiniz. Kapasite: 1,4 L.</p></div>
+</section>
+
+<details>
+ <summary>Kargo bilgisi</summary>
+ <p>550 TL üzerindeki siparişlerde kargo ücretsizdir. Hafta içi 15:00'e kadar verilen siparişler aynı gün kargoda.</p>
+</details>
+
+<section>
+ <button id="servis-goster" type="button">Yetkili servis bilgisini göster</button>
+ <div id="servis-alani"></div>
+</section>
+
+<p>4,6 puan, 312 değerlendirme.</p>
+</main>
+<script>
+document.querySelectorAll('.sekme-dugmeleri button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var hedef = b.getAttribute('aria-controls');
+    document.querySelectorAll('[role=tabpanel]').forEach(function (p) {
+      var ac = p.id === hedef;
+      if (p.classList.contains('panel-b')) { p.classList.toggle('acik', ac); }
+      else { p.hidden = !ac; }
+    });
+    document.querySelectorAll('.sekme-dugmeleri button').forEach(function (x) {
+      x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+    });
+  });
+});
+document.getElementById('servis-goster').addEventListener('click', function () {
+  fetch('ek/servis.json').then(function (r) { return r.json(); }).then(function (v) {
+    document.getElementById('servis-alani').innerHTML =
+      '<h3>Yetkili servis</h3><p>' + v.metin + '</p>';
+  });
+});
+</script>
+</body></html>
